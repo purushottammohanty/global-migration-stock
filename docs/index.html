@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Migration Stock, 1990–2024</title>
+<meta name="description" content="See where people from every country live, and where every country's migrants come from. UN estimates, 1990 to 2024.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='12' cy='19' r='10' fill='%23257de0'/><circle cx='25' cy='8' r='5' fill='%23f47230'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Global migration stock</h1>
+  <p>UN estimates of people living outside their country of origin</p>
+</header>
+
+<main>
+  <form class="controls" id="controls" aria-label="Choose what to show">
+    <fieldset class="seg">
+      <legend class="sr">Direction</legend>
+      <label><input type="radio" name="dir" value="from" checked><span>People from</span></label>
+      <label><input type="radio" name="dir" value="in"><span>Migrants in</span></label>
+    </fieldset>
+    <label class="pick"><span class="sr">Country</span><select id="country"></select></label>
+    <fieldset class="seg years" id="years"><legend class="sr">Year</legend></fieldset>
+    <button type="button" id="play">Play years</button>
+  </form>
+
+  <p class="headline" id="headline" aria-live="polite">Loading the UN data…</p>
+  <p class="sub" id="sub"></p>
+
+  <section class="map" aria-label="Map">
+    <div id="map"></div>
+    <div class="zoom">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">−</button>
+      <button type="button" id="zreset">Reset</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="cols">
+    <section class="rank">
+      <div class="bar-head">
+        <h2 id="rankTitle"></h2>
+        <button type="button" id="csv">Download CSV</button>
+      </div>
+      <label class="find"><span class="sr">Find a country in this list</span><input id="find" type="search" placeholder="Find a country in this list"></label>
+      <table>
+        <thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col" id="nameHead"></th><th scope="col" class="n">People</th><th scope="col" class="n">Share</th><th scope="col" class="n wide">Female</th><th scope="col" class="wide" id="basisHead">Counted by</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+      <button type="button" id="more"></button>
+    </section>
+
+    <section class="trend" aria-label="Trend">
+      <h2 id="trendTitle"></h2>
+      <div id="trend"></div>
+      <div id="sex"></div>
+      <div class="actions"><button type="button" id="explore" hidden></button><button type="button" id="clear" hidden>Show the total</button></div>
+      <details><summary>Figures by year</summary><table><thead><tr><th scope="col">Year</th><th scope="col" class="n">People</th><th scope="col" class="n">Male</th><th scope="col" class="n">Female</th></tr></thead><tbody id="yearRows"></tbody></table></details>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>Reading these numbers</h2>
+    <dl>
+      <dt>Birth or citizenship</dt><dd>Most countries count people born abroad. Some, including the Gulf states and Japan, count foreign citizens instead. The two are not strictly comparable.</dd>
+      <dt>Not reported is not zero</dt><dd>Hatched countries have no figure in the UN tables for this selection. People may still live there.</dd>
+      <dt>Origin not specified</dt><dd>The UN could not assign some migrants to a country. They are listed separately when you view migrants in a country, and are missing from every origin's total.</dd>
+      <dt>Estimates of stock</dt><dd>Figures are people living in a country at mid-year, not people who moved that year. The UN fills gaps between censuses, so some values repeat or follow a straight path.</dd>
+      <dt>Refugees</dt><dd>“+ refugees” means the UN added refugees, asylum seekers or displaced Venezuelans to the census or register figure.</dd>
+    </dl>
+    <p>Source: United Nations Department of Economic and Social Affairs, Population Division (2024). <a href="https://www.un.org/development/desa/pd/content/international-migrant-stock">International Migrant Stock 2024</a>, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>. Regional subtotals were removed and shares calculated for this site. Not affiliated with or endorsed by the UN.</p>
+    <p>Map shapes: Natural Earth. The borders and names shown do not imply any opinion on the legal status of a territory.</p>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

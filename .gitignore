@@ -18,6 +18,5 @@ node_modules/
 .env
 *.log
 
-# UN source workbooks: download them from the UN (see README)
-*.xlsx
+# Excel lock files
 ~$*

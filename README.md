@@ -16,7 +16,7 @@ An interactive map of where people from every country live, and where every coun
 
 United Nations Department of Economic and Social Affairs, Population Division (2024). [International Migrant Stock 2024](https://www.un.org/development/desa/pd/content/international-migrant-stock). Licensed under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
 
-The site uses Table 1 of `undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx`: 9,581 origin–destination pairs. Changes made: regional and income-group subtotals were removed, footnote asterisks were dropped from names, and shares were calculated. This project is not affiliated with or endorsed by the UN.
+The site uses Table 1 of [`data/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx`](data/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx), the UN's original workbook, unmodified: 9,581 origin–destination pairs. Changes made for the site: regional and income-group subtotals were removed, footnote asterisks were dropped from names, and shares were calculated. This project is not affiliated with or endorsed by the UN.
 
 ### Limits
 
@@ -38,11 +38,11 @@ Then open http://localhost:8000.
 
 ## Rebuild the data
 
-Download the destination-and-origin workbook from the UN page above, then:
+The UN workbook is in `data/`. To regenerate the site's JSON from it:
 
 ```bash
 pip install openpyxl
-python3 scripts/build_data.py path/to/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx
+python3 scripts/build_data.py data/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx
 ```
 
 The script sums every origin, every destination and the world for all eight years, and exits with an error if any total differs from the UN's published one.
@@ -50,6 +50,7 @@ The script sums every origin, every destination and the world for all eight year
 ## Structure
 
 ```
+data/                 the UN's original workbook
 docs/                 the website, served by GitHub Pages
   index.html, style.css, app.js
   data/               migration.json (generated) and map shapes

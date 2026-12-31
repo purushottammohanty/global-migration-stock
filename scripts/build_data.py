@@ -1,6 +1,6 @@
 """Convert the UN DESA International Migrant Stock 2024 workbook into the JSON the site reads.
 
-Usage: python3 scripts/build_data.py path/to/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx
+Usage: python3 scripts/build_data.py data/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx
 
 Regional and income-group subtotals are dropped, and every origin and every
 destination is reconciled against the UN's own published totals.
